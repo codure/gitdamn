@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181923">
+  <meta name="description" content="Gitdamn is a native Git client for macOS and Windows. Follow branches, review diffs, stage individual changes and recover earlier commits.">
+  <title>Gitdamn — A native Git client for macOS and Windows</title>
+  <link rel="icon" href="gitdamn.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="workspace.css">
+  <link rel="stylesheet" href="staging.css">
+  <script src="demo.js" defer></script>
+  <script src="staging.js" defer></script>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.55v-2.15c-3.22.7-3.9-1.36-3.9-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.74-1.55-2.57-.29-5.27-1.28-5.27-5.71 0-1.27.45-2.3 1.19-3.11-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.17 1.19a11 11 0 0 1 5.78 0c2.2-1.5 3.16-1.19 3.16-1.19.64 1.6.24 2.78.12 3.07.74.81 1.19 1.84 1.19 3.11 0 4.44-2.71 5.41-5.29 5.7.42.36.79 1.06.79 2.15v3.18c0 .31.21.67.8.55A11.5 11.5 0 0 0 12 .7Z"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M6 8v8m12-7q0 5-6 5t-6 3"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M2 6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2z"/></symbol>
+    <symbol id="tag" viewBox="0 0 24 24"><path d="M3 3h9l10 10-9 9L3 12z"/><circle cx="8" cy="8" r="1"/></symbol>
+    <symbol id="diff" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM12 4v16M6 12h3m-1.5-1.5v3M15 12h3"/></symbol>
+    <symbol id="lines" viewBox="0 0 24 24"><path d="M10 5h11M10 12h8m-8 7h11M3 5h2m-2 7h2m-2 7h2"/></symbol>
+    <symbol id="restore" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7m8-10v5l3 2"/></symbol>
+    <symbol id="merge" viewBox="0 0 24 24"><circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="12" cy="19" r="2.5"/><path d="M5 8c0 5 7 3 7 8m7-8c0 5-7 3-7 8"/></symbol>
+    <!-- Workspace glyphs from native/ReferenceIcon.tsx and native/Inspector.tsx. -->
+    <symbol id="icon-sun" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0Z M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M10 3A9.2 9.2 0 1 0 21 14A8.6 8.6 0 0 1 10 3Z"/></symbol>
+    <symbol id="icon-repository" viewBox="0 0 24 24"><path d="M8 20H4q-2 0-2-2V6q0-2 2-2h6l2 3h8q2 0 2 2v3M12 12v5m0 0a2 2 0 1 0 0 4 2 2 0 1 0 0-4Zm2 2h2q4 0 4-2m2-2a2 2 0 1 0-4 0 2 2 0 1 0 4 0Z"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="icon-chevronDown" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24"><path d="M10 3h4l.5 2.4 1.8 1.1 2.3-.8 2 3.5-1.8 1.7v2.2l1.8 1.7-2 3.5-2.3-.8-1.8 1.1L14 21h-4l-.5-2.4-1.8-1.1-2.3.8-2-3.5 1.8-1.7v-2.2L3.4 9.2l2-3.5 2.3.8 1.8-1.1L10 3Z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></symbol>
+    <symbol id="icon-newBranch" viewBox="0 0 24 24"><path d="M6 3v13m0 0a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z M8.5 18C14 17 16 14 16 9m2.5-2.5a2.5 2.5 0 1 0-5 0 2.5 2.5 0 1 0 5 0Z M16 19h6m-3-3v6"/></symbol>
+    <symbol id="icon-arrowDown" viewBox="0 0 24 24"><path d="M12 5v14m-6-6 6 6 6-6"/></symbol>
+    <symbol id="icon-arrowUp" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+    <symbol id="icon-stash" viewBox="0 0 24 24"><path d="M3 13l4-7h10l4 7v6H3Z M3 13h5l2 3h4l2-3h5"/></symbol>
+    <symbol id="icon-stashOut" viewBox="0 0 24 24"><path d="M8 11H7l-4 5v5h18v-5l-4-5h-1 M3 16h5l2 2h4l2-2h5 M12 12V2m-3 3 3-3 3 3"/></symbol>
+    <symbol id="icon-panelLeft" viewBox="0 0 24 24"><path d="M5 4H19Q22 4 22 7V17Q22 20 19 20H5Q2 20 2 17V7Q2 4 5 4Z M9 4V20"/></symbol>
+    <symbol id="icon-panelRight" viewBox="0 0 24 24"><path d="M5 4H19Q22 4 22 7V17Q22 20 19 20H5Q2 20 2 17V7Q2 4 5 4Z M15 4V20"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><path d="M16 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0Zm-1.8 4.2L20 20"/></symbol>
+    <symbol id="icon-chevronRight" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="icon-branch" viewBox="0 0 24 24"><path d="M8 7v10m9-10a6 6 0 0 1-6 6H8 M8 7a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z M8 22a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z M17 7a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+    <symbol id="icon-cloud" viewBox="0 0 24 24"><path d="M6 19a4 4 0 1 1 0-8 6 6 0 0 1 11.6-1.6A5 5 0 0 1 18 19Z"/></symbol>
+    <symbol id="icon-worktree" viewBox="0 0 24 24"><path d="M12 3l5 6h-3l5 6h-4l4 4H5l4-4H5l5-6H7Z M12 19v3"/></symbol>
+    <symbol id="icon-tag" viewBox="0 0 24 24"><path d="M3 3h8l10 10-8 8L3 11Z M7.5 7.5h.1"/></symbol>
+    <symbol id="icon-reflog" viewBox="0 0 24 24"><path d="M3 4v6h6 M3.4 10A9 9 0 1 1 4 16 M12 7v5l3 2"/></symbol>
+    <symbol id="icon-activity" viewBox="0 0 24 24"><path d="M4 6h.1m5 0h11M4 12h.1m5 0h11M4 18h.1m5 0h11"/></symbol>
+    <symbol id="icon-diffHunk" viewBox="0 0 24 24"><path d="M3 5h18v14H3Z M7 9h1m3 0h6M7 12h1m3 0h6M7 15h1m3 0h6"/></symbol>
+    <symbol id="icon-diffInline" viewBox="0 0 24 24"><path d="M4 6h2m4 0h10M4 12h2m4 0h10M4 18h2m4 0h10"/></symbol>
+    <symbol id="icon-diffSplit" viewBox="0 0 24 24"><path d="M3 5h18v14H3Z M12 5v14"/></symbol>
+    <symbol id="icon-layers" viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5-10-5Z M2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+    <symbol id="icon-sliders" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3M11 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM18 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/></symbol>
+    <symbol id="icon-fileCode" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5Z M14 2v5h5 M10 11l-3 3 3 3m4-6 3 3-3 3"/></symbol>
+    <symbol id="icon-fileText" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5Z M14 2v5h5 M8 11h8m-8 4h8m-8 4h4"/></symbol>
+    <symbol id="icon-fileImage" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5Z M14 2v5h5 M5 18l5-5 3 3 2-2 4 4 M14 10h.2"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="#top"><img src="gitdamn.svg" width="38" height="38" alt="">Gitdamn</a>
+      <div class="nav-links">
+        <a href="#features">Features</a><a href="#staging">Staging demo</a><a href="#faq">FAQ</a>
+      </div>
+      <div class="nav-actions"><button type="button" class="icon-button switch-theme" aria-label="Switch to Daylight theme" title="Switch to Daylight theme"><svg aria-hidden="true"><use href="#icon-sun"/></svg><svg aria-hidden="true"><use href="#icon-moon"/></svg></button>
+      <a class="github" href="https://github.com/codure/gitdamn"><svg aria-hidden="true"><use href="#github"/></svg>GitHub<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="scenery" aria-hidden="true"></div>
+      <div class="wrap">
+        <h1 id="headline">Git, in plain <em>sight.</em></h1>
+        <p>A native Git client for macOS and Windows. Trace a branch, review a diff, and stage just the lines you want.</p>
+        <div class="actions">
+          <a class="button primary" href="#get"><svg aria-hidden="true"><use href="#download"/></svg>Get Gitdamn</a>
+          <a class="button secondary" href="#staging">Try the demo <span aria-hidden="true">↓</span></a>
+        </div>
+
+        <figure id="history" class="preview" aria-label="Interactive example of Gitdamn commit history">
+          <div class="window gitdamn">
+            <div class="titlebar">
+              <div class="tabs" aria-hidden="true">
+                <span class="lights"><i></i><i></i><i></i></span>
+                <span class="tab active"><svg aria-hidden="true"><use href="#icon-repository"/></svg>atlas<i class="dirty"></i><svg aria-hidden="true"><use href="#icon-close"/></svg></span>
+                <span class="tab inactive"><svg aria-hidden="true"><use href="#icon-repository"/></svg>studio</span>
+                <svg aria-hidden="true"><use href="#icon-plus"/></svg>
+              </div>
+              <span class="profiles" aria-hidden="true">All Profiles <svg aria-hidden="true"><use href="#icon-chevronDown"/></svg></span>
+              <button type="button" class="icon-button switch-theme" aria-label="Switch to Daylight theme" title="Switch to Daylight theme"><svg aria-hidden="true"><use href="#icon-sun"/></svg><svg aria-hidden="true"><use href="#icon-moon"/></svg></button>
+              <span class="gear" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-settings"/></svg></span>
+            </div>
+            <div class="toolbar">
+              <div class="repo-fields" aria-hidden="true">
+                <span class="profile"><small>Git Profile</small>No profile</span>
+                <span><small>Repository</small>atlas</span>
+                <span><small>Branch</small>main <svg aria-hidden="true"><use href="#icon-chevronDown"/></svg></span>
+              </div>
+              <div class="tools" aria-hidden="true">
+                <span class="new-branch"><svg aria-hidden="true"><use href="#icon-newBranch"/></svg>Branch</span>
+                <span class="group"><span><svg aria-hidden="true"><use href="#icon-arrowDown"/></svg>Pull</span><span><svg aria-hidden="true"><use href="#icon-arrowUp"/></svg>Push</span></span>
+                <span class="group"><span><svg aria-hidden="true"><use href="#icon-stash"/></svg>Stash</span><span><svg aria-hidden="true"><use href="#icon-stashOut"/></svg>Pop</span></span>
+              </div>
+              <div class="group pane-buttons">
+                <button type="button" class="icon-button" aria-label="Browse" title="Toggle sidebar" aria-controls="browser" aria-pressed="true"><svg aria-hidden="true"><use href="#icon-panelLeft"/></svg></button>
+                <button type="button" class="icon-button" aria-label="Details" title="Toggle details" aria-controls="inspector" aria-pressed="true"><svg aria-hidden="true"><use href="#icon-panelRight"/></svg></button>
+              </div>
+            </div>
+            <div class="workspace">
+              <div class="sidebar" id="browser">
+                <label class="filter"><svg aria-hidden="true"><use href="#icon-search"/></svg><input type="search" placeholder="Filter (⌥⌘F)" aria-label="Filter sample branches and tags"></label>
+                <div class="ref-list">
+                  <details open>
+                    <summary><svg aria-hidden="true"><use href="#icon-chevronRight"/></svg>Local branches <small>3</small></summary>
+                    <button type="button" class="current" data-commit="1"><svg aria-hidden="true"><use href="#icon-branch"/></svg>main<svg aria-hidden="true"><use href="#icon-check"/></svg></button>
+                    <button type="button" data-commit="4"><svg aria-hidden="true"><use href="#icon-branch"/></svg>feat/offline</button>
+                    <button type="button" data-commit="2"><svg aria-hidden="true"><use href="#icon-branch"/></svg>fix/zoom</button>
+                  </details>
+                  <details>
+                    <summary><svg aria-hidden="true"><use href="#icon-chevronRight"/></svg>Remotes <small>3</small></summary>
+                    <button type="button" data-commit="1"><svg aria-hidden="true"><use href="#icon-cloud"/></svg>origin/main</button>
+                    <button type="button" data-commit="4"><svg aria-hidden="true"><use href="#icon-cloud"/></svg>origin/feat/offline</button>
+                    <button type="button" data-commit="2"><svg aria-hidden="true"><use href="#icon-cloud"/></svg>origin/fix/zoom</button>
+                  </details>
+                  <details open>
+                    <summary><svg aria-hidden="true"><use href="#icon-chevronRight"/></svg>Worktrees <small>2</small></summary>
+                    <button type="button" class="current" data-commit="1"><svg aria-hidden="true"><use href="#icon-worktree"/></svg><span>atlas<small>main</small></span></button>
+                    <button type="button" data-commit="4"><svg aria-hidden="true"><use href="#icon-worktree"/></svg><span>atlas-offline<small>feat/offline</small></span></button>
+                  </details>
+                  <div class="no-stash"><svg aria-hidden="true"><use href="#icon-chevronRight"/></svg>Stashes <small>0</small></div>
+                  <details>
+                    <summary><svg aria-hidden="true"><use href="#icon-chevronRight"/></svg>Tags <small>2</small></summary>
+                    <button type="button" data-commit="8"><svg aria-hidden="true"><use href="#icon-tag"/></svg>v1.4.0</button>
+                    <button type="button" data-commit="13"><svg aria-hidden="true"><use href="#icon-tag"/></svg>v1.3.0</button>
+                  </details>
+                  <p hidden>No matching references.</p>
+                </div>
+                <div class="landscape" aria-hidden="true">
+                  <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <path fill="var(--panel)" id="ridge" d="M0 60L15 49L23 53L38 44L66 63L79 50L86 54L100 47V100H0Z"/>
+                    <path d="M0 60L15 49L23 53L38 44L66 63L79 50L86 54L100 47V100H0Z"/>
+                    <path d="M0 57L12 65L23 60L50 77L73 59L82 66L100 54V100H0Z"/>
+                    <path d="M0 63L13 73L23 70L43 82L60 83L78 70L89 73L100 67V100H0Z"/>
+                    <path d="M0 87L17 83L35 89L48 88L67 93L83 84L100 80V100H0Z"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="log">
+                <div class="columns">
+                  <span>Branch / Tag</span><span>Graph</span><span>Commit message</span>
+                  <button type="button" id="scope" title="Toggle current branch" aria-pressed="false"><span>All branches</span><svg aria-hidden="true"><use href="#icon-branch"/></svg><svg aria-hidden="true"><use href="#icon-chevronDown"/></svg></button>
+                  <button type="button" class="icon-button" id="search-history" aria-label="Find a commit" title="Find a commit" aria-expanded="false"><svg aria-hidden="true"><use href="#icon-search"/></svg></button>
+                  <details class="column-options">
+                    <summary class="icon-button" aria-label="History columns" title="History columns"><svg aria-hidden="true"><use href="#icon-sliders"/></svg></summary>
+                    <div>
+                      <label><input type="checkbox" id="show-hashes">Short SHA</label>
+                      <label><input type="checkbox" id="show-age">Commit age</label>
+                    </div>
+                  </details>
+                  <form id="search-form" role="search" hidden>
+                    <svg aria-hidden="true"><use href="#icon-search"/></svg><input type="search" aria-label="Find a sample commit" placeholder="Find a commit…" autocomplete="off">
+                    <output></output>
+                    <button type="button" class="icon-button" aria-label="Previous match"><svg aria-hidden="true"><use href="#icon-arrowUp"/></svg></button>
+                    <button type="submit" class="icon-button" aria-label="Next match"><svg aria-hidden="true"><use href="#icon-arrowDown"/></svg></button>
+                    <button type="button" class="icon-button" aria-label="Close search"><svg aria-hidden="true"><use href="#icon-close"/></svg></button>
+                  </form>
+                </div>
+                <div class="rows" role="group" aria-label="Select a sample commit">
+                  <noscript>Enable JavaScript to explore the sample repository.</noscript>
+                </div>
+              </div>
+              <div class="inspector" id="inspector" aria-label="Details" role="region">
+                <div id="commit-details" aria-live="polite">
+                  <div class="inspector-title"><strong>commit:</strong> <span id="sha"></span><button type="button" class="icon-button" aria-label="Close details"><svg aria-hidden="true"><use href="#icon-close"/></svg></button></div>
+                  <div class="commit-message"><h3 id="subject"></h3><p id="message"></p></div>
+                  <div class="grip"></div>
+                  <div class="author">
+                    <span class="avatar" aria-hidden="true"></span>
+                    <strong id="author"></strong><span id="parents"></span>
+                    <time id="date"></time><span id="email"></span>
+                  </div>
+                  <div class="files"></div>
+                  <button type="button" class="local-action" data-commit="0">Local changes (4)</button>
+                </div>
+                <div id="changes" hidden>
+                  <div class="inspector-title"><strong>Changes</strong> <span>4</span></div>
+                  <div class="files"></div>
+                  <div class="stage-group" id="untracked">
+                    <div class="file-heading">Unstaged <span></span><button type="button">Stage all</button></div>
+                    <ul></ul>
+                  </div>
+                  <div class="stage-group" id="staged-files">
+                    <div class="file-heading">Staged <span></span><button type="button">Unstage all</button></div>
+                    <ul></ul>
+                  </div>
+                  <div class="grip"></div>
+                  <div class="draft-title">Commit message <span>0/72</span></div>
+                  <div class="draft">
+                    <input type="text" aria-label="Sample commit summary" placeholder="Summary" value="Refine trail labels" maxlength="72">
+                    <textarea aria-label="Sample commit description" rows="2" placeholder="Description (optional)"></textarea>
+                  </div>
+                  <span class="committer">Committing as Maya Chen &lt;maya@example.com&gt;</span>
+                  <button type="button" class="local-action" id="make-commit" title="Commit in this sample only"></button>
+                </div>
+              </div>
+            </div>
+            <div class="statusbar">
+              <span class="avatar" aria-hidden="true"></span><strong>Maya Chen</strong>
+              <span class="upstream"><svg aria-hidden="true"><use href="#icon-cloud"/></svg>origin/main <svg aria-hidden="true"><use href="#icon-arrowDown"/></svg>0 <svg aria-hidden="true"><use href="#icon-arrowUp"/></svg><span id="ahead">0</span></span>
+              <span class="commit-total"></span>
+              <span class="status-icons" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-reflog"/></svg><svg aria-hidden="true"><use href="#icon-search"/></svg><svg aria-hidden="true"><use href="#icon-activity"/></svg></span>
+            </div>
+          </div>
+          <figcaption>Select a commit or try <strong>Local changes</strong>. This sample runs entirely in your browser.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="features" class="wrap section">
+      <p class="eyebrow">Features</p>
+      <h2>Find your way through a repo.</h2>
+      <div class="features">
+        <article><svg aria-hidden="true"><use href="#branch"/></svg><h3>Follow a branch</h3><p>Trace commits through the graph, filter by branch, or search for a title across older history.</p></article>
+        <article><svg aria-hidden="true"><use href="#diff"/></svg><h3>Compare revisions</h3><p>Pick two branches or commits and inspect their differences in a split or inline view. Compare images, too.</p></article>
+        <article><svg aria-hidden="true"><use href="#lines"/></svg><h3>Trace a line</h3><p>Open Git Blame on a file, select a line, and jump straight to the commit that introduced it.</p></article>
+        <article><svg aria-hidden="true"><use href="#merge"/></svg><h3>Clean up history</h3><p>Reorder, reword, squash, fix up, or drop commits. Check the interactive rebase plan before applying it.</p></article>
+        <article><svg aria-hidden="true"><use href="#folder"/></svg><h3>Work in parallel</h3><p>Open a linked worktree in another tab to try a fix while your current changes stay put. Each checkout keeps its own commit draft.</p></article>
+        <article><svg aria-hidden="true"><use href="#restore"/></svg><h3>Recover a commit</h3><p>Revert a change, or find a previous branch tip in the reflog and give it a new branch of its own.</p></article>
+      </div>
+    </section>
+
+    <section id="staging" class="section wrap staging" aria-labelledby="staging-title">
+      <div>
+        <p class="eyebrow">Staging demo</p>
+        <h2 id="staging-title">One file. <br>Two changes.</h2>
+        <p>Choose <strong>Stage Hunk</strong> for the trail color, then open <strong>Staged</strong> to review it. The label change stays in your working tree.</p>
+        <p class="note">Try it with the sample file. Your repository stays untouched.</p>
+      </div>
+      <div class="stage-editor window" role="group" aria-label="Sample file viewer">
+        <div class="stage-head">
+          <strong><span aria-label="Modified">✎</span> <span>src/</span>trail.ts</strong>
+          <span id="staged" role="status">0 of 2 hunks staged</span>
+          <button type="button" class="stage-action">Stage File</button>
+        </div>
+        <div class="stage-tools">
+          <div role="group" aria-label="File version">
+            <button type="button" data-source="unstaged" aria-pressed="true">Unstaged</button>
+            <button type="button" data-source="staged" aria-pressed="false" disabled>Staged</button>
+          </div>
+          <div role="group" aria-label="File display">
+            <button type="button" data-view="file" aria-pressed="false">File View</button>
+            <button type="button" data-view="diff" aria-pressed="true">Diff View</button>
+          </div>
+          <div role="group" aria-label="Diff layout">
+            <button type="button" data-mode="hunk" aria-label="Hunk View" title="Hunk View" aria-pressed="true"><svg aria-hidden="true"><use href="#icon-diffHunk"/></svg></button>
+            <button type="button" data-mode="inline" aria-label="Inline View" title="Inline View" aria-pressed="false"><svg aria-hidden="true"><use href="#icon-diffInline"/></svg></button>
+            <button type="button" data-mode="split" aria-label="Split View" title="Split View" aria-pressed="false"><svg aria-hidden="true"><use href="#icon-diffSplit"/></svg></button>
+          </div>
+        </div>
+        <div class="stage-code">
+          <div class="hunk" data-change="color">
+            <div class="hunk-label"><code>@@ -1,6 +1,6 @@</code><button type="button" class="stage-action" aria-label="Stage color hunk">Stage Hunk</button></div>
+            <div class="stage-lines"></div>
+          </div>
+          <div class="stage-lines stage-context"></div>
+          <div class="hunk" data-change="label">
+            <div class="hunk-label"><code>@@ -10,5 +10,5 @@</code><button type="button" class="stage-action" aria-label="Stage label hunk">Stage Hunk</button></div>
+            <div class="stage-lines"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="wrap section faq">
+      <div><p class="eyebrow">FAQ</p><h2>Before you start</h2></div>
+      <div>
+        <details><summary>Can I open a repository I already use?</summary><p>Yes. Choose the + in the tab bar and open the repository folder. You can also clone a remote or create a new repository.</p></details>
+        <details><summary>Do I need Git installed?</summary><p>Yes. Gitdamn runs the Git executable on your PATH. Use Git 2.41 or later for Pull.</p></details>
+        <details><summary>Can I change the theme?</summary><p>Choose a light or dark theme, adjust fonts and colors, or load your own theme from a JSON file in Settings.</p></details>
+        <details><summary>Can I use Gitdamn with my editor or an agent?</summary><p>Gitdamn links can open a repository or an unresolved file. A local MCP server also lets compatible tools inspect conflicts and navigate to them in the desktop app.</p></details>
+      </div>
+    </section>
+
+    <section id="get" class="get">
+      <div class="wrap">
+        <img src="gitdamn.svg" width="72" height="72" alt="">
+        <h2>Get Gitdamn</h2>
+        <p>Available for macOS on Apple silicon and Windows x64.<br>Download and update without a GitHub account.</p>
+        <a class="button primary" href="https://github.com/codure/gitdamn/releases"><svg aria-hidden="true"><use href="#github"/></svg>View GitHub releases <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a class="brand" href="#top"><img src="gitdamn.svg" alt="" width="30" height="30">Gitdamn</a>
+    <a href="https://github.com/codure/gitdamn#usage">User guide</a>
+    <a href="https://github.com/codure/gitdamn/releases">Changelog</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>
