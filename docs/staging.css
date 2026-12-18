@@ -1,0 +1,81 @@
+/* File viewer controls, change buttons and word highlights follow native/themes.ts. */
+.stage-editor {
+  --stage: #2b4932; --stage-hover: #3d7545; --stage-border: #57985d;
+  --unstage: #4e2d32; --unstage-hover: #9f3d40; --unstage-border: #be6267;
+  --insert: #1f3124; --insert-gutter: #142017; --insert-marker: #4df18f; --insert-word: #315f41;
+  --delete: #3b1f1a; --delete-gutter: #261411; --delete-marker: #ff4f4a; --delete-word: #713442;
+  --keyword: #d3a6fa; --literal: #d9e89e; --function: #89c9ff;
+  min-width: 0; background: var(--canvas); font-size: 13px; line-height: 1.3;
+}
+html[data-theme="daylight"] .stage-editor {
+  --stage: #def1e4; --stage-hover: #c4e6cc; --stage-border: #548163;
+  --unstage: #fae5e8; --unstage-hover: #f4cbd2; --unstage-border: #ac6671;
+  --insert: #e3f5e9; --insert-gutter: #d3e4d9; --insert-marker: #226e47; --insert-word: #bfe7ca;
+  --delete: #fce8ec; --delete-gutter: #ead8db; --delete-marker: #b6292d; --delete-word: #f6c4ce;
+  --keyword: #7e339b; --literal: #1a6551; --function: #28559e;
+}
+.staging strong { color: var(--text); font-weight: 600 }
+.stage-head, .stage-tools, .hunk-label { display: flex; align-items: center; gap: 8px }
+.stage-head { min-height: 42px; padding: 8px 14px; background: var(--panel) }
+.stage-head strong { margin-right: auto }
+.stage-head strong span:first-child { color: var(--file-modified); margin-right: 4px }
+.stage-head strong span + span, #staged { color: var(--muted); font-weight: 400 }
+#staged { font-size: 12px; margin-right: 6px }
+.stage-action {
+  padding: 0 7px; height: 24px; font-size: 12px; font-weight: 600; border-radius: 4px;
+  background: var(--stage); border: 1px solid var(--stage-border);
+}
+.stage-editor[data-source="staged"] .stage-action {
+  --stage: var(--unstage); --stage-hover: var(--unstage-hover); --stage-border: var(--unstage-border);
+}
+.stage-action:hover { background: var(--stage-hover) }
+.stage-tools {
+  flex-wrap: wrap; justify-content: flex-end; background: var(--panel);
+  border-bottom: 1px solid var(--border); padding: 6px 12px 9px;
+}
+.stage-tools > div { display: flex; border: 1px solid var(--border); border-radius: 7px; overflow: hidden }
+.stage-tools button {
+  display: grid; place-items: center; height: 26px; padding: 0 8px; background: var(--canvas);
+  font-size: 12px; color: var(--muted);
+}
+.stage-tools button + button { border-left: 1px solid var(--border) }
+.stage-tools button[data-mode] { width: 30px; padding: 0 }
+.stage-tools button:disabled { cursor: default; opacity: .63 }
+.stage-tools button:enabled:hover { background: var(--hover); color: var(--text) }
+.stage-tools button[aria-pressed=true] { color: var(--text); background: var(--selection) }
+.stage-tools button:focus-visible { outline-offset: -2px }
+.stage-editor[data-mode=file] .stage-tools > div:last-child { display: none }
+.stage-code { min-height: 371px; padding-block: 9px 18px; font: 12.5px/20px var(--mono) }
+.hunk-label {
+  padding: 4px 16px 4px 12px; color: var(--muted); border-bottom: 1px solid var(--border);
+  justify-content: space-between;
+}
+.hunk-label button { font-family: system-ui, sans-serif; color: var(--text) }
+.hunk:not([hidden]) + .stage-context:empty { height: 18px }
+.stage-editor:not([data-mode=hunk]) .hunk-label { display: none }
+.stage-row { display: flex; min-height: 20px; background: var(--line, var(--canvas)); color: var(--text) }
+.stage-row::before {
+  content: attr(data-n); white-space: pre; color: var(--marker, var(--muted));
+  background: var(--gutter, var(--chrome)); border-left: 4px solid var(--marker, transparent);
+  padding-inline: 8px 10px; margin-right: 9px;
+}
+.stage-row code { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; padding-right: 5px }
+.stage-row.add { --line: var(--insert); --gutter: var(--insert-gutter); --marker: var(--insert-marker); --word: var(--insert-word) }
+.stage-row.del { --line: var(--delete); --gutter: var(--delete-gutter); --marker: var(--delete-marker); --word: var(--delete-word) }
+.stage-row mark { color: inherit; background: var(--word, transparent) }
+.stage-row b { color: var(--keyword); font-weight: inherit }
+.stage-row i { color: var(--literal); font-style: normal }
+.stage-row u { color: var(--function); text-decoration: none }
+.stage-row em { color: var(--file-modified); font-style: normal }
+.stage-editor[data-mode=split] .stage-lines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+@media (max-width: 535px) {
+  .stage-head { padding-inline: 8px; gap: 5px }
+  .stage-head strong span + span { display: none }
+  #staged { font-size: 11px; margin: 0 }
+  .stage-tools { justify-content: space-between; padding-inline: 8px; gap: 5px }
+  .stage-tools button { font-size: 11px; padding-inline: 6px; height: 31px }
+  .stage-action { height: 29px; font-size: 11px }
+  .stage-code { font-size: 11px; min-height: 375px }
+  .stage-row::before { padding-inline: 3px 4px; margin-right: 5px }
+  .hunk-label { padding-inline: 8px }
+}
